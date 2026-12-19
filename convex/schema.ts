@@ -22,8 +22,19 @@ export default defineSchema({
 
         )
     ),
-    exportReportUrl:v.optional(v.string())
-    }).index("by_owner",["ownerId"]),
+    exportReportUrl: v.optional(v.string()),
+
+    settings: v.optional(
+      v.object({
+
+        installCommand: v.optional(v.string()),
+
+        devCommand: v.optional(v.string()),
+
+      })
+    ),
+
+  }).index("by_owner", ["ownerId"]),
 
     files:defineTable({
         projectId:v.id("projects"),

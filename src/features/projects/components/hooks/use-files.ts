@@ -22,6 +22,11 @@ export const useFolderContains =({projectId,parentId,enabled = true}:{projectId:
 export const useFile =(fileId:Id<"files">|null)=>{
   return useQuery(api.file.getFile,fileId?{id:fileId}:"skip")
 }
+
+export const useFiles =(projectId:Id<"projects">|null)=>{
+      return useQuery(api.file.getFiles,projectId?{projectId:projectId}:"skip")
+    }
+
 export const useFilePath =(fileId:Id<"files">|null)=>{
   return useQuery(api.file.getFilePath,fileId?{id:fileId}:"skip")
 }

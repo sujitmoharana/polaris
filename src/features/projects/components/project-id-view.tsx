@@ -10,6 +10,7 @@ import "allotment/dist/style.css";
 import FileExplorer from "./file-explorer"
 import { useproject } from "./hooks/use-projects"
 import EditorView from "@/features/editor/components/editor-view"
+import PreviewView from "./preview-view"
 
 const MIN_SIDEBAR_WIDTH = 200;
 const MAX_SIDEBAR_WIDTH = 800;
@@ -51,11 +52,15 @@ const ProjectIdView = ({projectId}:{projectId:Id<"projects">}) => {
             </Allotment.Pane>
          </Allotment>
         </div>
-    
 
-        <div className={cn(activeView === "preview" ? "block" : "hidden")}>
-          <div>Preview</div>
-        </div>
+        <div
+         className={cn(
+            "flex-1 min-h-0 overflow-hidden",
+            activeView === "preview" ? "block" : "hidden"
+         )}
+         >
+         <PreviewView projectId={projectId} />
+         </div>
     </div>
   )
 }

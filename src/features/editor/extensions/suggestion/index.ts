@@ -156,7 +156,6 @@ const createDebouncePlugin = (filname:string)=>{
                 isWaittingForSuggestion=true
 
                 debounceTimer = window.setTimeout(async()=>{
-                    console.log("view",view)
                    const payload = generatePayload(view,filname)
                    console.log("payload",payload);
                    
@@ -226,7 +225,6 @@ const renderPlugin = ViewPlugin.fromClass(
                 return Decoration.none
             }
             //get the current suggestion from state
-            console.log("view",view);
             const suggetion = view.state.field(suggetionState)
             console.log("suggetion",suggetion);
             if (!suggetion) {
